@@ -23,6 +23,17 @@ Dann http://localhost:3000 öffnen (am besten in der Handy-Ansicht der Browser-E
 6. **„Nochmal mit der Runde?“**: wird aktiv, sobald alle zugesagt haben, und führt zu einem zweiten Treffen.
 7. **Plan erstellen** (`/plan-erstellen`): Aktivität, Datum, Uhrzeit, Kosten, Gegend und Treffpunkt, mit Live-Vorschau. Danach erscheint der Plan unter „Deine Aushänge“.
 
+## Als App installieren (PWA)
+
+Zusi ist eine installierbare Web-App: eigenes Icon, Vollbild, funktioniert offline.
+
+- **iPhone:** Seite in Safari öffnen → Teilen → „Zum Home-Bildschirm“.
+- **Android:** In Chrome erscheint auf der Startseite der Button „Installieren“ (oder Menü → „App installieren“).
+
+Voraussetzung: Die App muss über **HTTPS** erreichbar sein, z. B. per Deployment auf Vercel.
+Der Service Worker (`public/sw.js`) ist nur im Produktions-Build aktiv (`npm run build && npm start`).
+Bei Änderungen die `VERSION` in `public/sw.js` erhöhen, damit Geräte die neue Fassung laden.
+
 ## Demo-Daten & Reset
 
 - Alle Personen, Orte und die Stadt („Musterstadt“) sind erfunden und mit **Demo** gekennzeichnet.

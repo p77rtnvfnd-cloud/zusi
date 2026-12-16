@@ -3,6 +3,7 @@ import { DM_Sans, Fraunces } from "next/font/google";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/AppShell";
 import { DemoProvider } from "@/components/DemoStore";
+import { ServiceWorker } from "@/components/ServiceWorker";
 import "./globals.css";
 
 const display = Fraunces({
@@ -20,6 +21,13 @@ const body = DM_Sans({
 
 export const metadata: Metadata = {
   title: "Zusi – Kommst du mit? (Demo)",
+  applicationName: "Zusi",
+  appleWebApp: { capable: true, title: "Zusi", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
+  icons: {
+    icon: [{ url: "/icons/favicon-64.png", sizes: "64x64", type: "image/png" }],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+  },
   description:
     "Klickbarer Demo-Prototyp: Mit anderen Bewohnerinnen im Wohnheim zu dritt kleine Pläne in der Stadt machen.",
 };
@@ -37,6 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <DemoProvider>
           <AppShell>{children}</AppShell>
+          <ServiceWorker />
         </DemoProvider>
       </body>
     </html>

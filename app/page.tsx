@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 import { useDemo } from "@/components/DemoStore";
+import { InstallHint } from "@/components/InstallHint";
 import { Icon } from "@/components/ui";
 import { addDays, dayMonth, longDate, PART_LABEL, slotId, weekdayShort } from "@/lib/dates";
 import { CITY, DORM, INVITER } from "@/lib/demo";
@@ -49,6 +50,7 @@ export default function InvitePage() {
 
   return (
     <div className="page invite">
+      <InstallHint />
       <section className="invite-note" aria-labelledby="invite-title">
         <span className="tape" aria-hidden="true" />
         <p className="eyebrow">

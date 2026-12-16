@@ -1801,3 +1801,62 @@ fieldset[aria-invalid="true"] .chip {
   overflow-wrap: break-word;
   hyphens: auto;
 }
+
+/* ---------- Installationshinweis (PWA) ---------- */
+
+.install-hint {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 40px 12px 12px;
+  background: var(--paper);
+  border: 1px solid var(--rose);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  font-size: 14px;
+}
+.install-hint img {
+  flex: none;
+  border-radius: 11px;
+}
+.install-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--ink-2);
+}
+.install-text strong {
+  color: var(--ink);
+}
+.install-btn {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 8px 16px;
+  margin-top: 4px;
+  font-size: 14px;
+}
+.install-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  color: var(--muted);
+  cursor: pointer;
+}
+.install-close:hover {
+  background: var(--rose-soft);
+}
+
+/* Als installierte App: kein Gummiband-Effekt, Platz für die Statusleiste */
+@media (display-mode: standalone) {
+  body {
+    overscroll-behavior-y: none;
+  }
+}
