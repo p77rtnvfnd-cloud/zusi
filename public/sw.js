@@ -1,8 +1,12 @@
 /* Zusi Service Worker – macht die Demo offline nutzbar.
    Seiten: erst Netz, sonst Cache. Statische Dateien: erst Cache. */
-const VERSION = "zusi-v2";
-const PAGES = ["/", "/entdecken", "/runde", "/treffen", "/plan-erstellen"];
-const ASSETS = ["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
+const VERSION = "zusi-v4";
+// Basis-Pfad aus dem eigenen Speicherort ableiten ("" lokal, "/zusi" auf GitHub Pages)
+const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, "");
+const PAGES = ["/", "/entdecken/", "/runde/", "/treffen/", "/plan-erstellen/"].map((p) => BASE + p);
+const ASSETS = ["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"].map(
+  (p) => BASE + p,
+);
 
 /** Lädt alle Seiten und die darin verlinkten Skripte/Styles/Schriften in den Cache. */
 async function precache() {
@@ -14,7 +18,7 @@ async function precache() {
     if (!res.ok) continue;
     const html = await res.clone().text();
     await cache.put(page, res);
-    for (const m of html.matchAll(/(?:src|href)="(\/_next\/static\/[^"]+)"/g)) assetUrls.add(m[1]);
+    for (const m of html.matchAll(/(?:src|href)="([^"]*\/_next\/static\/[^"]+)"/g)) assetUrls.add(m[1]);
   }
   await cache.addAll([...assetUrls]);
 }
@@ -47,13 +51,18 @@ self.addEventListener("fetch", (event) => {
           caches.open(VERSION).then((c) => c.put(url.pathname, copy));
           return res;
         })
-        .catch(() => caches.match(url.pathname).then((r) => r || caches.match("/"))),
+        .catch(async () => {
+          const path = url.pathname.endsWith("/") ? url.pathname : url.pathname + "/";
+          return (
+            (await caches.match(url.pathname)) || (await caches.match(path)) || (await caches.match(BASE + "/"))
+          );
+        }),
     );
     return;
   }
 
   // Statische Dateien (JS, CSS, Schriften, Icons): Cache zuerst
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/")) {
+  if (url.pathname.startsWith(BASE + "/_next/static/") || url.pathname.startsWith(BASE + "/icons/")) {
     event.respondWith(
       caches.match(req).then(
         (hit) =>

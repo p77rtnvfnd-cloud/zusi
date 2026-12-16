@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BASE } from "@/lib/base";
 import { Icon } from "./ui";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -59,7 +60,7 @@ export function InstallHint() {
 
   return (
     <aside className="install-hint" aria-labelledby="install-title">
-      <img src="/icons/icon-192.png" alt="" width={44} height={44} />
+      <img src={`${BASE}/icons/icon-192.png`} alt="" width={44} height={44} />
       <div className="install-text">
         <p id="install-title">
           <strong>Zusi als App installieren</strong>

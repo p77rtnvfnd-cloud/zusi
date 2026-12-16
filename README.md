@@ -13,6 +13,11 @@ npm run dev
 
 Dann http://localhost:3000 öffnen (am besten in der Handy-Ansicht der Browser-Entwicklertools).
 
+**Online:** https://p77rtnvfnd-cloud.github.io/zusi/ – jeder Push auf `main` wird über
+GitHub Actions (`.github/workflows/pages.yml`) automatisch auf GitHub Pages veröffentlicht.
+Die App wird dafür als statische Seite exportiert (`out/`) und läuft unter dem Unterpfad `/zusi`
+(`NEXT_PUBLIC_BASE_PATH`).
+
 ## Ablauf
 
 1. **Einladung** (`/`): Zeitfenster wählen, Volljährigkeit bestätigen.
@@ -30,7 +35,7 @@ Zusi ist eine installierbare Web-App: eigenes Icon, Vollbild, funktioniert offli
 - **iPhone:** Seite in Safari öffnen → Teilen → „Zum Home-Bildschirm“.
 - **Android:** In Chrome erscheint auf der Startseite der Button „Installieren“ (oder Menü → „App installieren“).
 
-Voraussetzung: Die App muss über **HTTPS** erreichbar sein, z. B. per Deployment auf Vercel.
+Voraussetzung: Die App muss über **HTTPS** erreichbar sein – GitHub Pages erfüllt das.
 Der Service Worker (`public/sw.js`) ist nur im Produktions-Build aktiv (`npm run build && npm start`).
 Bei Änderungen die `VERSION` in `public/sw.js` erhöhen, damit Geräte die neue Fassung laden.
 

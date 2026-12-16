@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { AppShell } from "@/components/AppShell";
 import { DemoProvider } from "@/components/DemoStore";
 import { ServiceWorker } from "@/components/ServiceWorker";
+import { BASE } from "@/lib/base";
 import "./globals.css";
 
 const display = Fraunces({
@@ -25,8 +26,8 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Zusi", statusBarStyle: "default" },
   formatDetection: { telephone: false },
   icons: {
-    icon: [{ url: "/icons/favicon-64.png", sizes: "64x64", type: "image/png" }],
-    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+    icon: [{ url: `${BASE}/icons/favicon-64.png`, sizes: "64x64", type: "image/png" }],
+    apple: [{ url: `${BASE}/icons/apple-touch-icon.png`, sizes: "180x180" }],
   },
   description:
     "Klickbarer Demo-Prototyp: Mit anderen Bewohnerinnen im Wohnheim zu dritt kleine Pläne in der Stadt machen.",
