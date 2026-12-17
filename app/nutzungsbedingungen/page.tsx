@@ -19,7 +19,7 @@ export default function TermsPage() {
       <section>
         <h2>1. Anbieterin</h2>
         <p>
-          Zusi wird angeboten von <Ph>Vorname Nachname, Anschrift</Ph> (siehe Impressum). Die Nutzung ist in der
+          Zusi wird angeboten von Leokadia Durach, Elsaweg 19, 70597 Stuttgart (siehe Impressum). Die Nutzung ist in der
           Pilotphase kostenlos.
         </p>
       </section>
@@ -103,7 +103,7 @@ export default function TermsPage() {
       </section>
 
       <p className="hint">
-        Fassung {TERMS_VERSION} · Stand: <Ph>{LEGAL_DATE}</Ph>
+        Fassung {TERMS_VERSION} · Stand: {LEGAL_DATE}
       </p>
       <LegalLinks />
     </article>

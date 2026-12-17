@@ -7,33 +7,27 @@ export default function ImprintPage() {
   return (
     <article className="page legal">
       <p className="legal-draft">
-        <Ph>Entwurf – Angaben eintragen und diese Zeile entfernen</Ph>
+        <Ph>Entwurf – vor dem Start prüfen lassen und diese Zeile entfernen</Ph>
       </p>
       <h1 className="h-page">Impressum</h1>
       <section>
         <h2>Angaben gemäß § 5 DDG</h2>
         <p>
-          <Ph>Vorname Nachname</Ph>
+          Zusi
           <br />
-          <Ph>ggf. Firmenname / „Zusi“ als Projektname</Ph>
+          Leokadia Durach
           <br />
-          <Ph>Straße Hausnummer</Ph>
+          Elsaweg 19
           <br />
-          <Ph>PLZ Ort</Ph>
+          70597 Stuttgart
         </p>
       </section>
       <section>
         <h2>Kontakt</h2>
         <p>
-          E-Mail: <Ph>hallo@…</Ph>
+          E-Mail: <a href="mailto:lelia.kooperation@yahoo.com">lelia.kooperation@yahoo.com</a>
           <br />
-          Telefon: <Ph>Telefonnummer oder zweiter schneller Kontaktweg</Ph>
-        </p>
-      </section>
-      <section>
-        <h2>Umsatzsteuer</h2>
-        <p>
-          <Ph>USt-IdNr. nach § 27a UStG – oder Zeile entfernen, falls nicht vorhanden</Ph>
+          Telefon: <a href="tel:+491708950953">0170 8950953</a>
         </p>
       </section>
       <section>

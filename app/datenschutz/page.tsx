@@ -20,18 +20,17 @@ export default function PrivacyPage() {
       <section>
         <h2>1. Wer ist verantwortlich?</h2>
         <p>
-          <Ph>Vorname Nachname</Ph>
+          Leokadia Durach
           <br />
-          <Ph>Straße Hausnummer</Ph>
+          Elsaweg 19
           <br />
-          <Ph>PLZ Ort</Ph>
+          70597 Stuttgart
           <br />
-          E-Mail: <Ph>datenschutz@…</Ph>
+          E-Mail: <a href="mailto:lelia.kooperation@yahoo.com">lelia.kooperation@yahoo.com</a>
         </p>
         <p>
           Bei Fragen zum Datenschutz oder um deine Rechte geltend zu machen, schreib an die E-Mail-Adresse oben. Eine
-            Datenschutzbeauftragte ist gesetzlich nicht vorgeschrieben.{" "}
-          <Ph>prüfen, sobald mehr als 20 Personen ständig mit Daten arbeiten</Ph>
+          Datenschutzbeauftragte ist gesetzlich nicht vorgeschrieben.
         </p>
       </section>
 
@@ -120,8 +119,7 @@ export default function PrivacyPage() {
         <h2>8. Melden und Blockieren</h2>
         <p>
           Wenn du jemanden meldest, speichern wir deine Meldung, die gemeldete Person und den betroffenen Plan. So können
-          wir Hinweisen nachgehen und alle schützen (Art. 6 Abs. 1 lit. b und f DSGVO). Meldungen sind nur für{" "}
-          <Ph>verantwortliche Person / Team</Ph> einsehbar. Die gemeldete Person erfährt nicht, wer gemeldet hat.
+          wir Hinweisen nachgehen und alle schützen (Art. 6 Abs. 1 lit. b und f DSGVO). Meldungen liest nur Leokadia Durach. Die gemeldete Person erfährt nicht, wer gemeldet hat.
           Blockierungen speichern wir, damit ihr euch gegenseitig nicht mehr seht.
         </p>
       </section>
@@ -179,7 +177,7 @@ export default function PrivacyPage() {
               </tr>
               <tr>
                 <td>Konto, Profil, Foto</td>
-                <td>sofort, wenn du dein Konto löschst; nach <Ph>12</Ph> Monaten ohne Anmeldung</td>
+                <td>sofort, wenn du dein Konto löschst; nach 12 Monaten ohne Anmeldung</td>
               </tr>
             </tbody>
           </table>
@@ -203,7 +201,7 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Beschwerde bei einer Aufsichtsbehörde</strong> (Art. 77), zum Beispiel beim Landesbeauftragten für
-            den Datenschutz und die Informationsfreiheit Baden-Württemberg. <Ph>an den eigenen Sitz anpassen</Ph>
+            den Datenschutz und die Informationsfreiheit Baden-Württemberg (Lautenschlagerstraße 20, 70173 Stuttgart).
           </li>
         </ul>
       </section>
@@ -217,7 +215,7 @@ export default function PrivacyPage() {
       </section>
 
       <p className="hint">
-        Stand: <Ph>{LEGAL_DATE}</Ph>
+        Stand: {LEGAL_DATE}
       </p>
       <LegalLinks />
     </article>

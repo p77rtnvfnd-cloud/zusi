@@ -21,7 +21,7 @@
 
 ## 2. Verzeichnis von Verarbeitungstätigkeiten (Art. 30 DSGVO)
 
-Verantwortlich: `[Name, Anschrift, E-Mail]` · Stand: `[Datum]`
+Verantwortlich: Leokadia Durach, Elsaweg 19, 70597 Stuttgart, lelia.kooperation@yahoo.com · Stand: Dezember 2026
 
 | Nr. | Verarbeitung | Betroffene | Daten | Zweck und Rechtsgrundlage | Empfänger | Löschung |
 |---|---|---|---|---|---|---|
@@ -31,7 +31,7 @@ Verantwortlich: `[Name, Anschrift, E-Mail]` · Stand: `[Datum]`
 | 4 | Freiwilliges Profil | Nutzerinnen | Alter, Hobbys, Foto, Sichtbarkeits-Einstellungen | Einwilligung · Art. 6 (1) a | Supabase; sichtbar nur für die eigene Runde | bei Widerruf oder mit dem Konto |
 | 5 | Pläne und Runden | Nutzerinnen | Plan-Inhalte, Mitgliedschaft, Bestätigungen, „Diesmal nicht“ | Vertrag · Art. 6 (1) b | Supabase; sichtbar für das Wohnheim bzw. die Runde | 90 Tage nach dem Termin |
 | 6 | Gruppenchat | Mitglieder einer Runde | Nachrichten mit Zeitpunkt | Vertrag · Art. 6 (1) b | Supabase; sichtbar nur für die Runde | 30 Tage nach dem Treffen |
-| 7 | Melden und Blockieren | Meldende, Gemeldete | Meldetext, Beteiligte, Plan, Blockierungen | Schutz der Nutzerinnen · Art. 6 (1) b, f | intern `[wer genau]` | erledigte Meldungen nach 12 Monaten |
+| 7 | Melden und Blockieren | Meldende, Gemeldete | Meldetext, Beteiligte, Plan, Blockierungen | Schutz der Nutzerinnen · Art. 6 (1) b, f | nur Leokadia Durach | erledigte Meldungen nach 12 Monaten |
 | 8 | Inaktive Konten | Nutzerinnen | alle Daten des Kontos | Speicherbegrenzung | – | nach 12 Monaten ohne Anmeldung |
 
 Besondere Kategorien (Art. 9): Werden nicht abgefragt. Bei den Hobbys gibt es einen Hinweis, keine sensiblen Angaben einzutragen.
@@ -75,7 +75,7 @@ Der Workflow „Daten nach Löschfristen aufräumen“ läuft dann täglich. Ohn
 
 **Organisatorisch**
 - `[ ]` Zwei-Faktor-Anmeldung für Supabase, GitHub und das Mail-Konto.
-- `[ ]` Nur `[Name]` hat Zugang zum Supabase-Dashboard. Bei Mitgründerinnen: eigene Zugänge und eine Vertraulichkeitsverpflichtung.
+- `[ ]` Nur Leokadia Durach hat Zugang zum Supabase-Dashboard. Bei Mitgründerinnen: eigene Zugänge und eine Vertraulichkeitsverpflichtung.
 - `[ ]` Meldungen werden innerhalb von `[24]` Stunden gelesen, mit Vertretung im Urlaub.
 - `[ ]` Keine Daten aus dem Dashboard auf private Geräte kopieren oder exportieren.
 
@@ -105,7 +105,9 @@ Einschätzung: Zusi verarbeitet keine Gesundheits- oder Standortdaten, bewertet 
 
 ## 9. Checkliste bis zum Start
 
-- [ ] Platzhalter in Datenschutzerklärung, Impressum und Nutzungsbedingungen füllen (`/datenschutz`, `/impressum`, `/nutzungsbedingungen`)
+- [x] Name, Anschrift und Kontakt in Datenschutzerklärung, Impressum und Nutzungsbedingungen eingetragen
+- [ ] Mail-Dienst wählen und in der Datenschutzerklärung eintragen (Empfehlung: Brevo, EU)
+- [ ] Restliche gelbe Prüfhinweise mit der Beratung klären (GitHub/USA, Supabase-AVV, Anmeldeprotokolle, Zielgruppe/AGG)
 - [ ] Texte prüfen lassen und die Zeile „Entwurf“ entfernen
 - [ ] AVV mit Supabase und dem Mail-Dienst abschließen
 - [ ] Zwei-Faktor-Anmeldung überall aktivieren
