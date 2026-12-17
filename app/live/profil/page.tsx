@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { useLive, usePhotoUrls } from "@/components/LiveProvider";
 import { RequireProfile } from "@/components/LiveShell";
+import { LegalLinks } from "@/components/Legal";
 import { Avatar, Icon } from "@/components/ui";
 import { HOBBY_SUGGESTIONS, MAX_HOBBIES } from "@/lib/demo";
 import { colorFor, errorText, PHOTO_BUCKET, type LiveProfile } from "@/lib/live";
@@ -132,6 +133,23 @@ function ProfileEditor() {
     showToast("Blockierungen aufgehoben.");
   };
 
+  const exportData = async () => {
+    const { data, error } = await supabase().rpc("export_my_data");
+    if (error) {
+      showToast(errorText(error));
+      return;
+    }
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `zusi-meine-daten-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    showToast("Deine Daten wurden heruntergeladen.");
+  };
+
   const deleteAccount = async () => {
     const db = supabase();
     if (p.photo_path) await db.storage.from(PHOTO_BUCKET).remove([p.photo_path]);
@@ -162,7 +180,10 @@ function ProfileEditor() {
           <h2 id="photo-title" className="h-small">
             Foto <span className="optional">optional</span>
           </h2>
-          <p className="hint">Ohne Foto zeigen wir deine Initiale. Fotos erscheinen nie auf der Pinnwand.</p>
+          <p className="hint">
+            Ohne Foto zeigen wir deine Initiale. Fotos erscheinen nie auf der Pinnwand. Mit dem Hochladen willigst du ein,
+            dass deine Runde es sehen darf – entfernen kannst du es jederzeit.
+          </p>
           <div className="photo-actions">
             <button
               type="button"
@@ -319,6 +340,9 @@ function ProfileEditor() {
             </button>
           </p>
         )}
+        <button type="button" className="btn btn-ghost btn-block" onClick={() => void exportData()}>
+          Meine Daten herunterladen
+        </button>
         <button type="button" className="btn btn-ghost btn-block" onClick={() => void signOut().then(() => router.push("/live"))}>
           Abmelden
         </button>
@@ -333,6 +357,8 @@ function ProfileEditor() {
           Konto löschen
         </button>
       </section>
+
+      <LegalLinks />
 
       <dialog ref={deleteRef} className="dialog" aria-labelledby="del-title" aria-describedby="del-desc">
         <h2 id="del-title">Konto wirklich löschen?</h2>

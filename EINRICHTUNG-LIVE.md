@@ -65,7 +65,16 @@ select 'LINDE-2027', id, 300, now() + interval '6 months' from d;
 3. **Actions → „Auf GitHub Pages veröffentlichen“ → Run workflow.** Danach ist `/live/` aktiv, und die
    installierte App startet direkt in der echten Version.
 
-## 5. Betrieb
+## 5. Löschfristen automatisch umsetzen
+
+GitHub → **Settings → Secrets and variables → Actions → Tab „Secrets“ → New repository secret**
+- `SUPABASE_SERVICE_KEY` = **Secret key** aus Supabase (Project Settings → API Keys)
+
+Dieser Schlüssel ist geheim: nur dort eintragen, nie in Chats, Mails oder Code.
+Der Workflow „Daten nach Löschfristen aufräumen“ läuft dann jede Nacht. Er löscht alte Chats und Pläne
+sowie Konten ohne Anmeldung seit 12 Monaten samt Foto.
+
+## 6. Betrieb
 
 **Meldungen ansehen** (SQL Editor):
 
@@ -83,6 +92,9 @@ order by r.created_at desc;
 ---
 
 ## Vor dem Start mit echten Personen (Checkliste)
+
+Ausführlich in **[datenschutz/DATENSCHUTZ-PAKET.md](datenschutz/DATENSCHUTZ-PAKET.md)**. Die Rechtstexte in der App
+stehen unter `/datenschutz`, `/impressum` und `/nutzungsbedingungen`; Platzhalter sind gelb markiert.
 
 - [ ] **Impressum und Datenschutzerklärung** in der App verlinken: Mail-Adresse, Vorname, Alter, Hobbys,
       Foto, Chat, Speicherort EU (Frankfurt), Löschung auf Wunsch.

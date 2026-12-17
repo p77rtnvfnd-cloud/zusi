@@ -33,6 +33,25 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   // Die echte App (/live) hat ihre eigene Oberfläche ohne Demo-Hinweise
   if (pathname === "/live" || pathname.startsWith("/live/")) return <>{children}</>;
+  // Rechtstexte: schlicht, ohne Demo-Hinweise
+  if (["/datenschutz", "/impressum", "/nutzungsbedingungen"].some((p) => pathname.startsWith(p)))
+    return (
+      <div className="shell">
+        <a href="#main" className="skip-link">
+          Zum Inhalt springen
+        </a>
+        <header className="topbar">
+          <Link href="/" className="brand" aria-label="Zusi – Startseite">
+            <span className="brand-mark" aria-hidden="true">
+              zusi
+            </span>
+          </Link>
+        </header>
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+      </div>
+    );
 
   const confirmReset = () => {
     reset();

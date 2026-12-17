@@ -31,6 +31,9 @@ create table public.profiles (
   first_name text not null check (char_length(btrim(first_name)) between 1 and 30),
   age int check (age between 18 and 99),
   adult_confirmed_at timestamptz not null,
+  -- welche Fassung der Nutzungsbedingungen akzeptiert wurde (Nachweis)
+  terms_version text not null,
+  terms_accepted_at timestamptz not null,
   hobbies text[] not null default '{}' check (cardinality(hobbies) <= 5),
   photo_path text,
   photo_after_confirm boolean not null default true,
@@ -220,7 +223,7 @@ revoke select, update, delete on public.reports from authenticated;
 -- ---------- Abläufe ----------
 
 -- Beitreten mit Einladungscode: legt das Profil an
-create function public.redeem_invite(p_code text, p_first_name text, p_adult boolean, p_age int default null)
+create function public.redeem_invite(p_code text, p_first_name text, p_adult boolean, p_terms_version text, p_age int default null)
 returns uuid
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare
@@ -228,6 +231,7 @@ declare
 begin
   if auth.uid() is null then raise exception 'not_signed_in'; end if;
   if not coalesce(p_adult, false) then raise exception 'adult_required'; end if;
+  if coalesce(btrim(p_terms_version), '') = '' then raise exception 'terms_required'; end if;
   if exists (select 1 from public.profiles where id = auth.uid()) then raise exception 'already_joined'; end if;
 
   select * into v_code from public.invite_codes
@@ -237,8 +241,8 @@ begin
     raise exception 'invalid_code';
   end if;
 
-  insert into public.profiles (id, dorm_id, first_name, age, adult_confirmed_at)
-  values (auth.uid(), v_code.dorm_id, btrim(p_first_name), p_age, now());
+  insert into public.profiles (id, dorm_id, first_name, age, adult_confirmed_at, terms_version, terms_accepted_at)
+  values (auth.uid(), v_code.dorm_id, btrim(p_first_name), p_age, now(), btrim(p_terms_version), now());
   update public.invite_codes set uses = uses + 1 where code = v_code.code;
   return v_code.dorm_id;
 end $$;
@@ -399,13 +403,62 @@ begin
   delete from auth.users where id = auth.uid();
 end $$;
 
+-- Auskunft (Art. 15 DSGVO) und Datenübertragbarkeit (Art. 20): alles, was über mich gespeichert ist
+create function public.export_my_data() returns jsonb
+language sql stable security definer set search_path = public, auth, pg_temp as $$
+  select jsonb_build_object(
+    'exportiert_am', now(),
+    'konto', (select jsonb_build_object('email', email, 'angelegt', created_at, 'letzte_anmeldung', last_sign_in_at)
+                from auth.users where id = auth.uid()),
+    'profil', (select to_jsonb(p) from public.profiles p where p.id = auth.uid()),
+    'wohnheim', (select to_jsonb(d) from public.dorms d where d.id = public.my_dorm()),
+    'eigene_plaene', coalesce((select jsonb_agg(to_jsonb(pl)) from public.plans pl where pl.creator_id = auth.uid()), '[]'),
+    'runden', coalesce((select jsonb_agg(jsonb_build_object('plan', m.plan_id, 'aktivitaet', pl.activity, 'termin', pl.starts_at,
+                                                           'beigetreten', m.joined_at, 'bestaetigt', m.confirmed_at))
+                          from public.plan_members m join public.plans pl on pl.id = m.plan_id
+                         where m.user_id = auth.uid()), '[]'),
+    'absagen', coalesce((select jsonb_agg(jsonb_build_object('plan', plan_id, 'am', created_at))
+                           from public.plan_passes where user_id = auth.uid()), '[]'),
+    'nachrichten', coalesce((select jsonb_agg(jsonb_build_object('plan', plan_id, 'text', body, 'am', created_at) order by id)
+                               from public.messages where user_id = auth.uid()), '[]'),
+    'blockiert', coalesce((select jsonb_agg(jsonb_build_object('am', created_at)) from public.blocks where blocker = auth.uid()), '[]'),
+    'meldungen', coalesce((select jsonb_agg(jsonb_build_object('grund', reason, 'am', created_at, 'status', status))
+                             from public.reports where reporter = auth.uid()), '[]')
+  )
+$$;
+
+-- Löschfristen (siehe datenschutz/DATENSCHUTZ-PAKET.md). Täglich per pg_cron ausführen.
+create function public.cleanup_old_data() returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_msgs int; v_plans int; v_passes int; v_reports int;
+begin
+  -- Chat 30 Tage nach dem Treffen
+  delete from public.messages m using public.plans p
+   where p.id = m.plan_id and p.starts_at < now() - interval '30 days';
+  get diagnostics v_msgs = row_count;
+  -- Pläne (mit Mitgliedern) 90 Tage nach dem Termin, abgesagte nach 7 Tagen
+  delete from public.plans
+   where starts_at < now() - interval '90 days'
+      or (status = 'cancelled' and starts_at < now() - interval '7 days');
+  get diagnostics v_plans = row_count;
+  delete from public.plan_passes x using public.plans p where p.id = x.plan_id and p.starts_at < now();
+  get diagnostics v_passes = row_count;
+  -- erledigte Meldungen nach 12 Monaten
+  delete from public.reports where status = 'done' and created_at < now() - interval '12 months';
+  get diagnostics v_reports = row_count;
+  return jsonb_build_object('nachrichten', v_msgs, 'plaene', v_plans, 'absagen', v_passes, 'meldungen', v_reports);
+end $$;
+
 revoke execute on all functions in schema public from anon, public;
 grant execute on function
   public.my_dorm(), public.is_member(uuid), public.is_blocked_between(uuid, uuid), public.group_stands(uuid),
-  public.can_see_photo(uuid, uuid), public.redeem_invite(text, text, boolean, int), public.join_plan(uuid),
+  public.can_see_photo(uuid, uuid), public.redeem_invite(text, text, boolean, text, int), public.join_plan(uuid),
   public.leave_plan(uuid), public.confirm_plan(uuid), public.propose_rematch(uuid, text, timestamptz, text, text),
-  public.feed(), public.plan_people(uuid), public.delete_my_account()
+  public.feed(), public.plan_people(uuid), public.delete_my_account(), public.export_my_data()
 to authenticated;
+-- cleanup_old_data() bleibt bewusst ohne Freigabe für die App: nur Datenbank/pg_cron
+revoke execute on function public.cleanup_old_data() from anon, authenticated;
 
 -- ---------- Fotos (privater Speicher) ----------
 

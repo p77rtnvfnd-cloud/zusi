@@ -6,6 +6,7 @@ import { useMemo, useRef, useState } from "react";
 import { LIVE_CONFIGURED } from "@/lib/supabase";
 import { useDemo } from "@/components/DemoStore";
 import { InstallHint } from "@/components/InstallHint";
+import { LegalLinks } from "@/components/Legal";
 import { Icon } from "@/components/ui";
 import { addDays, dayMonth, longDate, PART_LABEL, slotId, weekdayShort } from "@/lib/dates";
 import { CITY, DORM, INVITER } from "@/lib/demo";
@@ -153,6 +154,7 @@ export default function InvitePage() {
           Du hast einen Einladungscode von deinem Wohnheim? <Link href="/live">Zur echten App</Link>
         </p>
       )}
+      <LegalLinks />
     </div>
   );
 }

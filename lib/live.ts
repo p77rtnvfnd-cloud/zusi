@@ -102,6 +102,7 @@ export function toTimestamp(date: string, time: string): string {
 const ERRORS: Record<string, string> = {
   invalid_code: "Dieser Einladungscode passt nicht oder ist abgelaufen.",
   adult_required: "Zusi ist erst ab 18 – bitte bestätige deine Volljährigkeit.",
+  terms_required: "Bitte stimme den Nutzungsbedingungen zu.",
   already_joined: "Du bist schon dabei.",
   plan_full: "Zu spät – die Runde ist schon voll.",
   plan_closed: "Dieser Plan nimmt keine Zusagen mehr an.",

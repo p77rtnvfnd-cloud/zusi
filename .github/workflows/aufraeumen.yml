@@ -1,0 +1,26 @@
+name: Daten nach Löschfristen aufräumen
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # täglich 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Aufräumen
+        run: node scripts/aufraeumen.mjs
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          # Settings → Secrets and variables → Actions → Secrets
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}

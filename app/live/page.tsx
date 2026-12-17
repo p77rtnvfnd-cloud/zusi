@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLive } from "@/components/LiveProvider";
+import { LegalLinks } from "@/components/Legal";
+import { BASE } from "@/lib/base";
+import { TERMS_VERSION } from "@/lib/legal";
 import { errorText } from "@/lib/live";
 import { supabase } from "@/lib/supabase";
 
@@ -154,6 +157,7 @@ function SignIn() {
       <p className="hint center">
         Nur neugierig? <Link href="/">Demo ohne Anmeldung ansehen</Link>
       </p>
+      <LegalLinks />
     </div>
   );
 }
@@ -173,6 +177,7 @@ function Join({
   const [name, setName] = useState("");
   const [age, setAge] = useState("");
   const [adult, setAdult] = useState(false);
+  const [terms, setTerms] = useState(false);
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const refs = {
@@ -180,6 +185,7 @@ function Join({
     name: useRef<HTMLInputElement>(null),
     age: useRef<HTMLInputElement>(null),
     adult: useRef<HTMLInputElement>(null),
+    terms: useRef<HTMLInputElement>(null),
   };
 
   const submit = async (e: FormEvent) => {
@@ -190,8 +196,9 @@ function Join({
     const n = age ? Number(age) : null;
     if (n !== null && (!Number.isInteger(n) || n < 18 || n > 99)) errs.age = "Zusi ist erst ab 18.";
     if (!adult) errs.adult = "Bitte bestätige, dass du volljährig bist.";
+    if (!terms) errs.terms = "Bitte stimme den Nutzungsbedingungen zu.";
     setErrors(errs);
-    const first = (["code", "name", "age", "adult"] as const).find((k) => errs[k]);
+    const first = (["code", "name", "age", "adult", "terms"] as const).find((k) => errs[k]);
     if (first) {
       refs[first].current?.focus();
       return;
@@ -201,6 +208,7 @@ function Join({
       p_code: code,
       p_first_name: name.trim(),
       p_adult: adult,
+      p_terms_version: TERMS_VERSION,
       p_age: n,
     });
     setBusy(false);
@@ -289,6 +297,30 @@ function Join({
             <span>Ich bin mindestens 18 Jahre alt und wohne in diesem Wohnheim.</span>
           </label>
           {err("adult")}
+        </div>
+        <div className="field">
+          <label className={`check-row${errors.terms ? " invalid" : ""}`}>
+            <input
+              ref={refs.terms}
+              type="checkbox"
+              checked={terms}
+              onChange={(e) => setTerms(e.target.checked)}
+              aria-invalid={!!errors.terms}
+              aria-describedby={errors.terms ? "terms-error" : undefined}
+            />
+            <span>
+              Ich stimme den{" "}
+              <a href={`${BASE}/nutzungsbedingungen/`} target="_blank" rel="noopener">
+                Nutzungsbedingungen
+              </a>{" "}
+              zu und habe die{" "}
+              <a href={`${BASE}/datenschutz/`} target="_blank" rel="noopener">
+                Datenschutzerklärung
+              </a>{" "}
+              gelesen.
+            </span>
+          </label>
+          {err("terms")}
         </div>
         <p className="hint">
           Andere sehen nur deinen Vornamen. Alter, Hobbys und Foto sind freiwillig und nur für deine Runde sichtbar.
