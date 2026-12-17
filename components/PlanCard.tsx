@@ -43,10 +43,12 @@ interface Props {
   /** passt zu den gewählten Zeitfenstern? undefined = nicht anzeigen */
   matches?: boolean;
   compact?: boolean;
-  headingLevel?: "h2" | "h3";
+  headingLevel?: "h1" | "h2" | "h3";
   footer?: ReactNode;
   id?: string;
   highlight?: boolean;
+  /** echte Version: Namen der Personen mit Streifen (statt Demo-Daten), Stadt aus dem Wohnheim */
+  live?: { names: string[]; colors: string[]; city: string };
 }
 
 export function PlanCard({
@@ -57,11 +59,12 @@ export function PlanCard({
   footer,
   id,
   highlight,
+  live,
 }: Props) {
   const H = headingLevel;
   const when = relativeDay(plan.date);
-  const interestedNames = plan.interested.map((p) => PEOPLE[p]?.name ?? "");
-  const taken = plan.own ? 1 : Math.min(plan.interested.length, GROUP_SIZE);
+  const interestedNames = live ? live.names : plan.interested.map((p) => PEOPLE[p]?.name ?? "");
+  const taken = live ? Math.min(live.names.length, GROUP_SIZE) : plan.own ? 1 : Math.min(plan.interested.length, GROUP_SIZE);
 
   return (
     <article
@@ -97,11 +100,13 @@ export function PlanCard({
             <Icon name="pin" size={16} />
             <span>
               <strong>{plan.area}</strong>
-              <small>
-                {" "}
-                · {formatKm(distanceOf(plan.area))}
-                {!compact ? ` · ca. ${bikeMinutes(distanceOf(plan.area))} Min. mit dem Rad` : ""}
-              </small>
+              {!live && (
+                <small>
+                  {" "}
+                  · {formatKm(distanceOf(plan.area))}
+                  {!compact ? ` · ca. ${bikeMinutes(distanceOf(plan.area))} Min. mit dem Rad` : ""}
+                </small>
+              )}
             </span>
           </li>
           {matches !== undefined && (
@@ -118,14 +123,26 @@ export function PlanCard({
               <span className="eyebrow">Öffentlicher Treffpunkt</span>
               {plan.place}
               <small className="plan-city">
-                {plan.area}, {CITY}
+                {plan.area}, {live ? live.city : CITY}
               </small>
             </p>
-            <p className="plan-blurb">{plan.blurb}</p>
+            {plan.blurb && <p className="plan-blurb">{plan.blurb}</p>}
           </>
         )}
 
-        {!plan.own && plan.interested.length > 0 && !compact && (
+        {live && live.names.length > 0 && !compact && (
+          <p className="plan-people">
+            <span className="avatar-stack" aria-hidden="true">
+              {live.names.map((n, i) => (
+                <Avatar key={i} id={`live-${i}`} name={n} color={live.colors[i]} size={26} />
+              ))}
+            </span>
+            <span>
+              {joinNames(interestedNames)} {live.names.length > 1 ? "haben" : "hat"} schon einen Streifen
+            </span>
+          </p>
+        )}
+        {!live && !plan.own && plan.interested.length > 0 && !compact && (
           <p className="plan-people">
             <span className="avatar-stack" aria-hidden="true">
               {plan.interested.map((p) => (

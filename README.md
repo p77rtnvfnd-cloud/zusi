@@ -31,6 +31,10 @@ Die App wird dafür als statische Seite exportiert (`out/`) und läuft unter dem
 
 **Gestaltung „Liebesbrief“:** Instrument Serif (kursiv) und Figtree, Puderrosa und Pflaume. Beim Zusagen reißt ein Streifen vom Zettel ab und fliegt mit einem Herz davon (bei „Bewegung reduzieren“ ohne Animation).
 
+## Echte Version (`/live/`)
+
+Neben der Demo gibt es eine echte Version mit Login per E-Mail-Code, Einladungscode pro Wohnheim, echten Runden zu dritt, Echtzeit-Chat, Fotos im privaten Speicher sowie Melden, Blockieren und Konto löschen. Backend ist Supabase mit Row Level Security. Schema: `supabase/migrations/`. Einrichtung Schritt für Schritt: **[EINRICHTUNG-LIVE.md](EINRICHTUNG-LIVE.md)**. Ohne die GitHub-Variablen `SUPABASE_URL` und `SUPABASE_ANON_KEY` wird nur die Demo gebaut.
+
 ## Als App installieren (PWA)
 
 Zusi ist eine installierbare Web-App: eigenes Icon, Vollbild, funktioniert offline.

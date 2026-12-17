@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import type { Decision, Plan } from "@/lib/types";
 import { PlanCard } from "./PlanCard";
 import { Icon } from "./ui";
@@ -16,9 +16,12 @@ interface Props {
   matches: (p: Plan) => boolean;
   onDecide: (planId: string, d: Decision) => void;
   onUndo?: () => void;
+  /** eigener Zettel-Inhalt (echte Version) */
+  renderCard?: (p: Plan) => ReactNode;
 }
 
-export function SwipeDeck({ plans, total, decidedCount, yesCount, matches, onDecide, onUndo }: Props) {
+export function SwipeDeck({ plans, total, decidedCount, yesCount, matches, onDecide, onUndo, renderCard }: Props) {
+  const card = (p: Plan) => (renderCard ? renderCard(p) : <PlanCard plan={p} matches={matches(p)} />);
   const top = plans[0];
   const [dx, setDx] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -130,7 +133,7 @@ export function SwipeDeck({ plans, total, decidedCount, yesCount, matches, onDec
       <div className="deck">
         {plans.slice(1, 3).map((p, i) => (
           <div key={p.id} className={`deck-card behind b${i + 1}`} aria-hidden="true" inert>
-            <PlanCard plan={p} matches={matches(p)} />
+            {card(p)}
           </div>
         ))}
         <div
@@ -148,7 +151,7 @@ export function SwipeDeck({ plans, total, decidedCount, yesCount, matches, onDec
           <span className="swipe-stamp no" style={{ opacity: dx < 0 ? strength : leaving === "no" ? 1 : 0 }} aria-hidden="true">
             Diesmal nicht
           </span>
-          <PlanCard plan={top} matches={matches(top)} />
+          {card(top)}
         </div>
         {tear && (
           <div key={tear.n} className="tear-fx" aria-hidden="true">

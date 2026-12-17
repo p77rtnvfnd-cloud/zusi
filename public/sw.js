@@ -1,9 +1,9 @@
 /* Zusi Service Worker – macht die Demo offline nutzbar.
    Seiten: erst Netz, sonst Cache. Statische Dateien: erst Cache. */
-const VERSION = "zusi-v5";
+const VERSION = "zusi-v6";
 // Basis-Pfad aus dem eigenen Speicherort ableiten ("" lokal, "/zusi" auf GitHub Pages)
 const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, "");
-const PAGES = ["/", "/entdecken/", "/runde/", "/treffen/", "/plan-erstellen/", "/profil/"].map((p) => BASE + p);
+const PAGES = ["/", "/entdecken/", "/runde/", "/treffen/", "/plan-erstellen/", "/profil/", "/live/", "/live/entdecken/", "/live/runden/", "/live/runde/", "/live/plan-erstellen/", "/live/profil/"].map((p) => BASE + p);
 const ASSETS = ["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"].map(
   (p) => BASE + p,
 );

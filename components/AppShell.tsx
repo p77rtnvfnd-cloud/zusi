@@ -31,6 +31,9 @@ export function AppShell({ children }: { children: ReactNode }) {
     { href: "/profil", label: "Profil", icon: "user" as const, active: pathname === "/profil" },
   ];
 
+  // Die echte App (/live) hat ihre eigene Oberfläche ohne Demo-Hinweise
+  if (pathname === "/live" || pathname.startsWith("/live/")) return <>{children}</>;
+
   const confirmReset = () => {
     reset();
     dialogRef.current?.close();

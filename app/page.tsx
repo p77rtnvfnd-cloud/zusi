@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
+import { LIVE_CONFIGURED } from "@/lib/supabase";
 import { useDemo } from "@/components/DemoStore";
 import { InstallHint } from "@/components/InstallHint";
 import { Icon } from "@/components/ui";
@@ -146,6 +148,11 @@ export default function InvitePage() {
           {state.inviteAccepted ? "Weiter zu den Plänen" : "Einladung annehmen & Pläne ansehen"}
         </button>
       </div>
+      {LIVE_CONFIGURED && (
+        <p className="hint center">
+          Du hast einen Einladungscode von deinem Wohnheim? <Link href="/live">Zur echten App</Link>
+        </p>
+      )}
     </div>
   );
 }

@@ -109,6 +109,8 @@ export function Avatar({
   size = 40,
   photo,
   initial,
+  name,
+  color,
 }: {
   id: string;
   size?: number;
@@ -116,8 +118,11 @@ export function Avatar({
   photo?: string | null;
   /** eigene Initiale statt „Du“ */
   initial?: string;
+  /** echte Personen (nicht aus den Demo-Daten) */
+  name?: string;
+  color?: string;
 }) {
-  const p = PEOPLE[id];
+  const p = name ? { name, color: color ?? "#9e2f5c" } : PEOPLE[id];
   const label = p ? p.name : "?";
   if (photo) {
     // eslint-disable-next-line @next/next/no-img-element
@@ -129,7 +134,7 @@ export function Avatar({
       style={{ width: size, height: size, background: p?.color ?? "#888", fontSize: size * 0.4 }}
       aria-hidden="true"
     >
-      {id === "me" ? initial || "Du" : label.charAt(0)}
+      {id === "me" ? initial || "Du" : label.charAt(0).toUpperCase()}
     </span>
   );
 }
