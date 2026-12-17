@@ -51,7 +51,10 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as DemoState;
-        if (parsed && parsed.v === 1) setState({ ...createInitialState(), ...parsed });
+        if (parsed && parsed.v === 1) {
+          const init = createInitialState();
+          setState({ ...init, ...parsed, profile: { ...init.profile, ...(parsed.profile ?? {}) } });
+        }
       }
     } catch {
       /* defekter Speicherstand → frische Demo */

@@ -27,7 +27,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       icon: "group" as const,
       active: pathname === "/runde" || pathname === "/treffen",
     },
-    { href: "/plan-erstellen", label: "Plan erstellen", icon: "plus" as const, active: pathname === "/plan-erstellen" },
+    { href: "/plan-erstellen", label: "Neuer Plan", icon: "plus" as const, active: pathname === "/plan-erstellen" },
+    { href: "/profil", label: "Profil", icon: "user" as const, active: pathname === "/profil" },
   ];
 
   const confirmReset = () => {
@@ -98,7 +99,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <dialog ref={dialogRef} className="dialog" aria-labelledby="reset-title" aria-describedby="reset-desc">
         <h2 id="reset-title">Demo zurücksetzen?</h2>
         <p id="reset-desc">
-          Zeitfenster, Entscheidungen, Treffen, Chat-Nachrichten und eigene Pläne werden auf diesem Gerät gelöscht.
+          Zeitfenster, Entscheidungen, Treffen, Chat-Nachrichten, eigene Pläne und dein Demo-Profil samt Foto werden auf diesem Gerät gelöscht.
           Die Demo startet wieder bei der Einladung.
         </p>
         <div className="dialog-actions">

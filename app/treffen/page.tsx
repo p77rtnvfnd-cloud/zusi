@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { systemMessage, usePlanById, useDemo } from "@/components/DemoStore";
+import { MeAvatar } from "@/components/MeAvatar";
 import { Avatar, Icon, Tally } from "@/components/ui";
 import {
   addDays,
@@ -84,7 +85,7 @@ export default function MeetingPage() {
         <div className="ticket-people">
           <span className="avatar-stack" aria-hidden="true">
             {meeting.memberIds.map((id) => (
-              <Avatar key={id} id={id} size={32} />
+              id === "me" ? <MeAvatar key={id} size={32} groupStands={done === meeting.memberIds.length} /> : <Avatar key={id} id={id} size={32} />
             ))}
           </span>
           <span>Du, {joinNames(meeting.memberIds.filter((i) => i !== "me").map(personName))}</span>

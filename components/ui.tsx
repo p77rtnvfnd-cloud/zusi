@@ -13,7 +13,9 @@ type IconName =
   | "shield"
   | "send"
   | "euro"
-  | "clock";
+  | "clock"
+  | "user"
+  | "camera";
 
 const PATHS: Record<IconName, ReactNode> = {
   cards: (
@@ -63,6 +65,18 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M4.5 10.5h9M4.5 13.5h9" />
     </>
   ),
+  user: (
+    <>
+      <circle cx="12" cy="8.5" r="3.8" />
+      <path d="M4.5 20c.9-3.8 3.9-6 7.5-6s6.6 2.2 7.5 6" />
+    </>
+  ),
+  camera: (
+    <>
+      <path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2L9.2 5h5.6l1.5 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5Z" />
+      <circle cx="12" cy="12.8" r="3.3" />
+    </>
+  ),
   clock: (
     <>
       <circle cx="12" cy="12" r="8.5" />
@@ -90,16 +104,32 @@ export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   );
 }
 
-export function Avatar({ id, size = 40 }: { id: string; size?: number }) {
+export function Avatar({
+  id,
+  size = 40,
+  photo,
+  initial,
+}: {
+  id: string;
+  size?: number;
+  /** Foto-URL; nur übergeben, wenn es gezeigt werden darf */
+  photo?: string | null;
+  /** eigene Initiale statt „Du“ */
+  initial?: string;
+}) {
   const p = PEOPLE[id];
   const label = p ? p.name : "?";
+  if (photo) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img className="avatar avatar-photo" src={photo} alt="" width={size} height={size} style={{ width: size, height: size }} />;
+  }
   return (
     <span
       className="avatar"
       style={{ width: size, height: size, background: p?.color ?? "#888", fontSize: size * 0.4 }}
       aria-hidden="true"
     >
-      {id === "me" ? "Du" : label.charAt(0)}
+      {id === "me" ? initial || "Du" : label.charAt(0)}
     </span>
   );
 }

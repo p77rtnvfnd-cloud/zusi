@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { systemMessage, useDemo } from "@/components/DemoStore";
 import { PlanCard } from "@/components/PlanCard";
+import { MeAvatar } from "@/components/MeAvatar";
 import { Avatar, DemoName, Icon, Tally } from "@/components/ui";
 import { describeSlot, slotOfPlan } from "@/lib/dates";
 import { DORM, PEOPLE, personName } from "@/lib/demo";
@@ -40,6 +41,8 @@ export default function GroupPage() {
   const confirmed = meeting ? meeting.confirmed : [others[0]];
   const confirmedCount = confirmed.length;
   const complete = confirmedCount === memberIds.length;
+  const me = state.profile;
+  const groupStands = complete;
   const waitingFor = memberIds.filter((id) => !confirmed.includes(id) && id !== "me");
   const slotMatch = state.slots.includes(slotOfPlan(plan));
 
@@ -97,12 +100,23 @@ export default function GroupPage() {
             const yes = confirmed.includes(id);
             return (
               <li key={id}>
-                <Avatar id={id} size={44} />
+                {id === "me" ? (
+                  <MeAvatar size={44} groupStands={groupStands} />
+                ) : (
+                  <Avatar id={id} size={44} />
+                )}
                 <span className="member-info">
                   <strong>
-                    <DemoName id={id} />
+                    {id === "me" ? `Du${me.name.trim() ? ` (${me.name.trim()})` : ""}` : <DemoName id={id} />}
                   </strong>
-                  <small>{id === "me" ? `Bewohnerin · ${DORM}` : `${p.age} · ${p.house} · ${p.study}`}</small>
+                  <small>
+                    {id === "me"
+                      ? [me.showAge && me.age ? String(me.age) : null, `Bewohnerin · ${DORM}`].filter(Boolean).join(" · ")
+                      : `${p.age} · ${p.house} · ${p.study}`}
+                    <span className="member-hobbies">
+                      {id === "me" ? (me.hobbies.length ? me.hobbies.join(" · ") : <Link href="/profil">Hobbys im Profil ergänzen</Link>) : p.hobbies?.join(" · ")}
+                    </span>
+                  </small>
                 </span>
                 <span className={`pill ${yes ? "pill-yes" : "pill-wait"}`}>
                   {yes ? "Zugesagt" : id === "me" ? "Du entscheidest" : "Wartet"}

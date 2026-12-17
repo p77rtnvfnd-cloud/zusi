@@ -8,6 +8,7 @@ export interface Person {
   age?: number;
   house?: string;
   study?: string;
+  hobbies?: string[];
   color: string;
 }
 
@@ -54,6 +55,18 @@ export interface Rematch {
   accepted: string[];
 }
 
+/** Eigenes Profil – alles außer dem Vornamen ist freiwillig */
+export interface Profile {
+  name: string;
+  age: number | null;
+  hobbies: string[];
+  /** verkleinertes Foto als Data-URL, nur auf diesem Gerät gespeichert */
+  photo: string | null;
+  /** Foto erst zeigen, wenn die Runde steht (Standard: an) */
+  photoAfterConfirm: boolean;
+  showAge: boolean;
+}
+
 export interface DemoState {
   v: 1;
   /** Demo-Start (yyyy-mm-dd); Demo-Termine werden davon abgeleitet */
@@ -69,4 +82,5 @@ export interface DemoState {
   chat: ChatMessage[];
   pendingReplies: number;
   rematch: Rematch | null;
+  profile: Profile;
 }

@@ -24,6 +24,12 @@ export function SwipeDeck({ plans, total, decidedCount, yesCount, matches, onDec
   const [dragging, setDragging] = useState(false);
   const [leaving, setLeaving] = useState<Decision | null>(null);
   const [announce, setAnnounce] = useState("");
+  /** Abreiß-Effekt bei „Bin dabei“: Zähler als key, damit die Animation jedes Mal neu startet */
+  const [tear, setTear] = useState<{ n: number } | null>(null);
+  const tearTimer = useRef<number | null>(null);
+  useEffect(() => () => {
+    if (tearTimer.current) window.clearTimeout(tearTimer.current);
+  }, []);
   const drag = useRef<{ x: number; y: number; axis: "h" | "v" | null; id: number } | null>(null);
 
   const commit = useCallback(
@@ -31,6 +37,11 @@ export function SwipeDeck({ plans, total, decidedCount, yesCount, matches, onDec
       if (!top || leaving) return;
       setLeaving(d);
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (d === "yes" && !reduce) {
+        setTear((t) => ({ n: (t?.n ?? 0) + 1 }));
+        if (tearTimer.current) window.clearTimeout(tearTimer.current);
+        tearTimer.current = window.setTimeout(() => setTear(null), 1000);
+      }
       window.setTimeout(
         () => {
           onDecide(top.id, d);
@@ -139,6 +150,17 @@ export function SwipeDeck({ plans, total, decidedCount, yesCount, matches, onDec
           </span>
           <PlanCard plan={top} matches={matches(top)} />
         </div>
+        {tear && (
+          <div key={tear.n} className="tear-fx" aria-hidden="true">
+            <span className="tear-piece">du ♡</span>
+            <svg className="tear-heart" width="56" height="56" viewBox="0 0 24 24">
+              <path
+                fill="currentColor"
+                d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.4 5 6.8 5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3 3.4 0 5.8 3.3 4.3 6.8C19.5 16.4 12 21 12 21z"
+              />
+            </svg>
+          </div>
+        )}
       </div>
 
       <div className="deck-actions">

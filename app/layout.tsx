@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
+import { Figtree, Instrument_Serif } from "next/font/google";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/AppShell";
 import { DemoProvider } from "@/components/DemoStore";
@@ -7,14 +7,14 @@ import { ServiceWorker } from "@/components/ServiceWorker";
 import { BASE } from "@/lib/base";
 import "./globals.css";
 
-const display = Fraunces({
+const display = Instrument_Serif({
   subsets: ["latin"],
+  weight: "400",
   variable: "--font-display",
   display: "swap",
-  axes: ["SOFT", "opsz"],
   style: ["normal", "italic"],
 });
-const body = DM_Sans({
+const body = Figtree({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
@@ -37,7 +37,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FBF1F1",
+  themeColor: "#F7E6E4",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

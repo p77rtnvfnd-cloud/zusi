@@ -27,6 +27,9 @@ Die App wird dafür als statische Seite exportiert (`out/`) und läuft unter dem
 5. **Treffen** (`/treffen`): Termin, öffentlicher Treffpunkt mit Karte, Demo-Gruppenchat.
 6. **„Nochmal mit der Runde?“**: wird aktiv, sobald alle zugesagt haben, und führt zu einem zweiten Treffen.
 7. **Plan erstellen** (`/plan-erstellen`): Aktivität, Datum, Uhrzeit, Kosten, Gegend und Treffpunkt, mit Live-Vorschau. Danach erscheint der Plan unter „Deine Aushänge“.
+8. **Profil** (`/profil`): Vorname, Foto, Alter und bis zu 5 Hobbys, alles außer dem Namen freiwillig. Fotos erscheinen nie auf Plan-Zetteln und standardmäßig erst, wenn die Runde steht. Das Foto wird verkleinert und nur auf dem Gerät gespeichert.
+
+**Gestaltung „Liebesbrief“:** Instrument Serif (kursiv) und Figtree, Puderrosa und Pflaume. Beim Zusagen reißt ein Streifen vom Zettel ab und fliegt mit einem Herz davon (bei „Bewegung reduzieren“ ohne Animation).
 
 ## Als App installieren (PWA)
 

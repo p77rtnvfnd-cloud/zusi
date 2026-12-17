@@ -1,14 +1,15 @@
 import { addDays, todayISO } from "./dates";
-import type { DemoState, Person, Plan, Tone } from "./types";
+import type {
+  Profile, DemoState, Person, Plan, Tone } from "./types";
 
 /** Alle Personen sind erfunden (Demo). */
 export const PEOPLE: Record<string, Person> = {
   me: { id: "me", name: "Du", color: "#22172B" },
-  aylin: { id: "aylin", name: "Aylin", age: 22, house: "Haus B", study: "Psychologie", color: "#7B5CC4" },
-  jule: { id: "jule", name: "Jule", age: 24, house: "Haus A", study: "Maschinenbau", color: "#1F7A63" },
-  mira: { id: "mira", name: "Mira", age: 21, house: "Haus B", study: "Lehramt", color: "#C2462E" },
-  sena: { id: "sena", name: "Sena", age: 23, house: "Haus C", study: "Informatik", color: "#2F6DB5" },
-  paula: { id: "paula", name: "Paula", age: 20, house: "Haus A", study: "Medienwissenschaft", color: "#A0662B" },
+  aylin: { id: "aylin", name: "Aylin", age: 22, house: "Haus B", study: "Psychologie", hobbies: ["Yoga", "Kochen", "Konzerte"], color: "#7B5CC4" },
+  jule: { id: "jule", name: "Jule", age: 24, house: "Haus A", study: "Maschinenbau", hobbies: ["Bouldern", "Brettspiele"], color: "#1F7A63" },
+  mira: { id: "mira", name: "Mira", age: 21, house: "Haus B", study: "Lehramt", hobbies: ["Töpfern", "Lesen", "Flohmärkte"], color: "#C2462E" },
+  sena: { id: "sena", name: "Sena", age: 23, house: "Haus C", study: "Informatik", hobbies: ["Pubquiz", "Laufen", "Gaming"], color: "#2F6DB5" },
+  paula: { id: "paula", name: "Paula", age: 20, house: "Haus A", study: "Medienwissenschaft", hobbies: ["Fotografie", "Flohmärkte", "Konzerte"], color: "#A0662B" },
 };
 
 export const DORM = "Wohnheim Lindenhof";
@@ -176,7 +177,28 @@ export function createInitialState(): DemoState {
     chat: [],
     pendingReplies: 0,
     rematch: null,
+    profile: createEmptyProfile(),
   };
+}
+
+export const MAX_HOBBIES = 5;
+export const HOBBY_SUGGESTIONS = [
+  "Bouldern",
+  "Pubquiz",
+  "Töpfern",
+  "Flohmärkte",
+  "Kochen",
+  "Laufen",
+  "Yoga",
+  "Brettspiele",
+  "Konzerte",
+  "Lesen",
+  "Fotografie",
+  "Tanzen",
+];
+
+export function createEmptyProfile(): Profile {
+  return { name: "", age: null, hobbies: [], photo: null, photoAfterConfirm: true, showAge: true };
 }
 
 export function uid(): string {
